@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arush Patel — Frontend & DevOps Engineer</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Simple icon (you can switch to FontAwesome if you like) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-icons/9.10.0/simple-icons.min.css" integrity="" crossorigin="anonymous" />
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --card: #f7f9fb;
+      --text: #0f1724;
+      --muted: #6b7280;
+      --accent: #0ea5e9; /* sky blue */
+      --accent-2: #2563eb; /* deeper blue */
+      --glass: rgba(15,23,36,0.04);
+      --radius: 12px;
+      --maxw: 1100px;
+      --shadow: 0 6px 18px rgba(16,24,40,0.06);
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing: border-box}
+    html {scroll-behavior: smooth;}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Container */
+    .wrap{max-width:var(--maxw);margin:40px auto;padding:24px;}
+
+    /* Sticky navbar */
+    .navbar{
+      position:sticky;top:12px;z-index:60;
+      background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.6));
+      backdrop-filter: blur(6px);
+      border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;
+      box-shadow:0 6px 18px rgba(37,99,235,0.15);
+    }
+    .navlinks{display:flex;gap:16px;align-items:center}
+    .navlinks a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:8px}
+    .navlinks a:hover, .navlinks a.active{color:var(--accent-2);background:var(--glass)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;padding:28px 8px}
+    .hero-left h1{font-size:32px;margin:0 0 8px}
+    .tag{color:var(--accent-2);font-weight:700;margin-bottom:12px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:600;box-shadow:0 6px 18px rgba(14,165,233,0.12)}
+    .btn.ghost{background:transparent;color:var(--accent-2);border:1px solid rgba(37,99,235,0.08);box-shadow:none}
+    .profile-card{background:var(--card);padding:18px;border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center}
+    .profile-img{width:220px;height:220px;border-radius:50%;background:linear-gradient(180deg,#e6f7ff,#ffffff);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--muted);overflow:hidden}
+    .profile-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* Sections */
+    section{margin-top:36px;padding:18px;border-radius:12px}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow)}
+    h2{margin:0 0 14px;font-size:20px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* About & Skills */
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+    .skill-list{display:flex;flex-wrap:wrap;gap:10px}
+    .skill-pill{background:transparent;border:1px dashed rgba(15,23,36,0.06);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--accent-2);font-size:13px}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .proj{padding:14px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(15,23,36,0.03)}
+    .proj h3{margin:0 0 6px;font-size:16px}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Experience */
+    .exp-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(15,23,36,0.03)}
+    .exp-left{max-width:75%}
+    .exp-right{color:var(--muted);text-align:right;font-size:14px}
+
+    /* Achievements & Certs */
+    .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    /* Gallery */
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery-grid .placeholder{height:120px;border-radius:10px;background:linear-gradient(180deg,#f3f7fb,#ffffff);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(15,23,36,0.06);font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+    .contact-details{background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;border-radius:10px}
+
+    /* Footer */
+    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px;padding:18px}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .about-grid{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:1fr}
+      .grid-two{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .navbar{padding:8px}
+      .navlinks{display:none}
+      .wrap{padding:12px;margin:18px auto}
+      .hero-left h1{font-size:24px}
+      .profile-img{width:160px;height:160px}
+      .gallery-grid{grid-template-columns:1fr}
+    }
+
+    /* Entrance animations (used by JS when elements enter view) */
+    .reveal{opacity:0;transform:translateY(12px);transition:all 600ms cubic-bezier(.2,.9,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- NAV -->
+    <nav class="navbar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AP</div>
+        <div>
+          <div style="font-weight:700">Arush Patel</div>
+          <div style="font-size:12px;color:var(--muted)">Frontend & DevOps Engineer</div>
+        </div>
+      </div>
+
+      <div class="navlinks" role="navigation" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+      <div class="hero-left">
+        <div class="tag">Frontend & DevOps Engineer</div>
+        <h1>Hi, I'm <span style="color:var(--accent-2)">Arush Patel</span></h1>
+        <p class="muted">I build accessible, responsive web apps and automate delivery pipelines — combining frontend UX with robust cloud & DevOps practices.</p>
+
+        <div class="cta-row">
+          <a class="btn" href="#contact" aria-label="Contact me">Contact Me</a>
+          <a class="btn ghost" href="https://drive.google.com/drive/folders/1M5_D9ZRGzXT_thNLTM1M6gJ4_979852x" target="_blank" rel="noopener" aria-label="Download resume">Download Resume</a>
+          <a class="btn ghost" href="#projects" aria-label="View projects">View Projects</a>
+        </div>
+
+        <div style="margin-top:18px" class="muted">Quick links:
+          <a href="https://github.com/arushpatel780" target="_blank" rel="noopener" style="color:var(--accent-2);margin-left:8px">GitHub</a> •
+          <a href="https://www.linkedin.com/in/arush-patel-4180bb294" target="_blank" rel="noopener" style="color:var(--accent-2);margin-left:8px">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile card">
+        <div class="profile-img" role="img" aria-label="Profile photo placeholder">
+         <img src="Gallery7.jpg" alt="Arush Patel"> 
+         </div>
+
+        <div style="margin-top:12px;text-align:center">
+          <div style="font-weight:700">Arush Patel</div>
+          <div class="muted" style="font-size:13px">Frontend & DevOps Engineer</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+            <a class="btn ghost" href="mailto:arushpatel0107@gmail.com">Email</a>
+            <a class="btn ghost" href="tel:+918957850443">Call</a>
+          </div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="card reveal" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <div class="about-grid">
+        <div>
+          <p class="muted">I’m a B.Tech student (KIET Group Of Institutions) and a practical engineer who blends frontend development with cloud and DevOps practices. I build accessible user interfaces and implement deployment automation, CI/CD pipelines, and infrastructure as code. I’ve worked on embedded(IOT) and full-stack project with AI/ML-backed demos in internships and projects.</p>
+
+          <p class="muted" style="margin-top:8px">Education: KIET Group Of Institutions — B.Tech (CSE), CGPA 8.0 (2022–2026).</p>
+
+          <div style="margin-top:12px">
+            <strong>Contact</strong>
+            <div class="muted" style="margin-top:6px">Phone: <a href="tel:+918957850443">+91-89578-50443</a> • Email: <a href="mailto:arushpatel0107@gmail.com">arushpatel0107@gmail.com</a></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="font-size:16px;margin:0 0 8px">Quick facts</h3>
+            <ul class="muted" style="margin:0;padding-left:18px">
+              <li>Winner — Medha Hackathon (selected for ‘Medic’ phase with BETIC mentorship).</li>
+              <li>Skills: React.js, AWS, Docker, Kubernetes, Terraform, Jenkins, Node.js, Python.</li>
+              <li>Certs: AWS Certified Cloud Practitioner, Docker Essentials, Power BI.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="card">
+        <h2>Skills</h2>
+        <div class="skill-list" aria-hidden="false" role="list">
+          <!-- Pulled from your resumes -->
+          <span class="skill-pill">React.js</span>
+          <span class="skill-pill">HTML & CSS</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">Node.js / Express</span>
+          <span class="skill-pill">AWS (EC2, S3, Lambda, CloudFront)</span>
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Kubernetes (k3s)</span>
+          <span class="skill-pill">Terraform</span>
+          <span class="skill-pill">Jenkins</span>
+          <span class="skill-pill">GitHub Actions</span>
+          <span class="skill-pill">CI/CD</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">C++</span>
+        
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="card">
+        <h2>Projects</h2>
+        <div class="projects-grid" role="list">
+          <article class="proj" role="listitem" aria-labelledby="proj-1">
+            <h3 id="proj-1">CI/CD Pipeline: Flask App with Jenkins, Docker & Nginx</h3>
+            <p class="muted">Deployed a Dockerized Flask app on AWS EC2 using a Jenkins-based CI/CD pipeline. Configured GitHub-triggered builds and Nginx as reverse proxy. Monitored logs via CloudWatch.</p>
+            <p class="muted" style="margin-top:8px;font-size:13px">Tools: Docker, Jenkins, EC2, Nginx, GitHub Actions, CloudWatch.</p>
+          </article>
+
+          <article class="proj" role="listitem" aria-labelledby="proj-2">
+            <h3 id="proj-2">Serverless TODO API (Lambda, API Gateway, DynamoDB)</h3>
+            <p class="muted">Serverless REST API for task management. Infrastructure as code with Terraform and automated deployments with GitHub Actions.</p>
+            <p class="muted" style="margin-top:8px;font-size:13px">Tools: AWS Lambda, API Gateway, DynamoDB, Terraform.</p>
+          </article>
+
+          <article class="proj" role="listitem" aria-labelledby="proj-3">
+            <h3 id="proj-3">Kubernetes Deployment: Flask + Helm + Jenkins</h3>
+            <p class="muted">Deployed Flask app to a self-managed k3s cluster using Helm charts and Jenkins for CI. Configured ingress with Nginx and automated rollouts.</p>
+          </article>
+
+          <article class="proj" role="listitem" aria-labelledby="proj-4">
+            <h3 id="proj-4">DermaScan — AI-powered Skin Disease Detection</h3>
+            <p class="muted">React + Node web app integrating TensorFlow.js for image analysis; collaborated on hardware integration (Raspberry Pi, camera, LCD).</p>
+          </article>
+
+          <article class="proj" role="listitem" aria-labelledby="proj-5">
+            <h3 id="proj-4">Mobile Sales Dashboard | Power BI, DAX, Power Query, Power BI Service
+</h3>
+            <p class="muted">Built an interactive sales dashboard with dynamic KPIs (MTD, QTD, YTD) and time intelligence using DAX.
+and published reports on Power BI Service</p>
+          </article>
+
+          <article class="proj" role="listitem" aria-labelledby="proj-6">
+            <h3 id="proj-4">Rozgar Sankalp | React.js, Node.js, Express.js, Geolocation API, Chatbot AI.
+</h3>
+            <p class="muted">Developed and deployed Rozgar Sankalp, a full-stack web app connecting uneducated and daily wage workers with
+job opportunities.Built a scalable web app with geolocation-based job notifications</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="card">
+        <h2>Experience</h2>
+
+        <div class="exp-item" role="article">
+          <div class="exp-left">
+            <strong>Nihal Software Pvt. Ltd., Gurugram — Frontend Developer Intern</strong>
+            <div class="muted">Mar 2025 — May 2025</div>
+            <p class="muted" style="margin-top:6px">Built a responsive React app to update café menus/offers integrated with a Raspberry Pi robot; integrated RESTful APIs for real-time communication between the web and robot.</p>
+          </div>
+
+          <div class="exp-right">
+            <div class="muted">Internship</div>
+            <div class="muted">Gurugram</div>
+          </div>
+        </div>
+
+        <div class="exp-item" role="article">
+          <div class="exp-left">
+            <strong>DevOps with AWS Trainee</strong>
+            <div class="muted">June 2025 — July 2025</div>
+            <p class="muted" style="margin-top:6px">Learned Linux Fundamentals, Explored core cloud concepts and services that power today's digital world. Gain hands on practice on Docker and Kubernetes.</p>
+          </div>
+          <div class="exp-right">
+            <div class="muted">Training Programme</div>
+            <div class="muted">KIET Group Of Institutions, Ghaziabad</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS & CERTIFICATIONS -->
+    <section id="achievements" class="reveal">
+      <div class="card">
+        <h2>Achievements & Certifications</h2>
+        <div class="grid-two">
+          <div>
+            <h3 style="font-size:15px;margin:0 0 6px">Achievements</h3>
+            <ul class="muted" style="margin:0;padding-left:18px">
+              <li>Winner — Medha Hackathon; advanced to ‘Medic’ phase with BETIC mentorship (IIT Bombay collaboration). </li>
+              <li>School Topper — CBSE 10th (96.4%).</li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size:15px;margin:0 0 6px">Certifications</h3>
+            <ul class="muted" style="margin:0;padding-left:18px">
+              <li>AWS Certified Cloud Practitioner</li>
+              <li>Docker Essentials (IBM)</li>
+              <li>Power BI for Data Analysts (LinkedIn Learning)</li>
+              <li>CyberSecurity Foundation (Palo Alto)</li>
+              <li>Python and JavaScript Essentials(CISCO)</li>
+              <li>Soft Skills and Personality development(NPTEL,IIT knp)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <!-- GALLERY -->
+<section id="gallery" class="reveal" style="padding: 20px;">
+  <div class="card" style="max-width: 1000px; margin: auto;">
+    <h2>Gallery</h2>
+    <p class="muted">Event and hackathon photos</p>
+    <div role="list" aria-label="Gallery" 
+         style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+      <img src="Gallery1.jpg" alt="Event 1 photo" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" />
+      <img src="Gallery2.jpg" alt="Event 2 photo" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" />
+      <img src="Gallery3.jpg" alt="Event 3 photo" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" />
+      <img src="Gallery4.jpg" alt="Event 4 photo" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" />
+      <img src="Gallery5.jpg" alt="Event 5 photo" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" />
+      <img src="Gallery6.jpg" alt="Event 6 photo" 
+           style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" />
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="card contact-grid">
+        <div>
+          <h2>Contact Me</h2>
+
+          <form id="contact-form" aria-label="Contact form">
+            <input type="text" id="name" name="name" placeholder="Your name" required aria-required="true">
+            <input type="email" id="email" name="email" placeholder="Your email" required aria-required="true">
+            <input type="text" id="subject" name="subject" placeholder="Subject" required aria-required="true">
+            <textarea id="message" name="message" placeholder="Message" required aria-required="true"></textarea>
+            <button type="submit" class="btn" aria-label="Send message">Send message</button>
+            <div id="form-status" class="muted" style="margin-top:8px;font-size:13px"></div>
+          </form>
+
+        </div>
+
+        <aside class="contact-details" aria-label="Contact details">
+          <h3 style="margin-top:0">Contact details</h3>
+          <p class="muted" style="margin:6px 0"><strong>Phone:</strong> <a href="tel:+918957850443">+91-89578-50443</a></p>
+          <p class="muted" style="margin:6px 0"><strong>Email:</strong> <a href="mailto:arushpatel0107@gmail.com">arushpatel0107@gmail.com</a></p>
+          <p class="muted" style="margin:6px 0"><strong>GitHub:</strong> <a href="https://github.com/arushpatel780" target="_blank" rel="noopener">github.com/arushpatel780</a></p>
+          <p class="muted" style="margin:6px 0"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/arush-patel-4180bb294" target="_blank" rel="noopener">/in/arushpatel</a></p>
+
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <a href="https://github.com/arushpatel780" target="_blank" rel="noopener" class="btn ghost" aria-label="GitHub">GitHub</a>
+            <a href="https://www.linkedin.com/in/arush-patel-4180bb294" target="_blank" rel="noopener" class="btn ghost" aria-label="LinkedIn">LinkedIn</a>
+          </div>
+        </aside>
+      </div> 
+    </section>
+
+    <footer>
+      <div class="muted">Made with ♥ • Arush Patel • <a href="https://drive.google.com/drive/folders/1M5_D9ZRGzXT_thNLTM1M6gJ4_979852x" target="_blank" rel="noopener" style="color:var(--accent-2)">Download Resume</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // ====== Smooth active link highlighting ======
+    const sections = document.querySelectorAll('section, header');
+    const navLinks = document.querySelectorAll('.navlinks a');
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        if(entry.isIntersecting){
+          navLinks.forEach(a => a.classList.remove('active'));
+          const link = document.querySelector('.navlinks a[href="#' + id + '"]');
+          if(link) link.classList.add('active');
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(s => obs.observe(s));
+
+    // ====== Reveal on scroll ======
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, {threshold: 0.15});
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ====== Mobile nav toggle (simple) ======
+    // (Hidden navlinks on mobile - small screens)
+    // Optional: you can add a burger menu if you want.
+
+    // ====== Contact form: uses mailto fallback ======
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = encodeURIComponent(form.name.value.trim());
+      const email = encodeURIComponent(form.email.value.trim());
+      const subject = encodeURIComponent(form.subject.value.trim());
+      const message = encodeURIComponent(form.message.value.trim() + "\\n\\nFrom: " + name + " (" + email + ")");
+      // Fallback with mailto
+      const mailto = `mailto:arushpatel0107@gmail.com?subject=${subject}&body=${message}`;
+      window.location.href = mailto;
+      status.textContent = "Opening your email client to send the message...";
+    });
+
+    // Accessibility: ensure links open in new tab have rel=noopener
+    document.querySelectorAll('a[target="_blank"]').forEach(a=>{
+      if(!a.rel.includes('noopener')) a.rel += ' noopener';
+    });
+  </script>
+</body>
+</html>
