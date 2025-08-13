@@ -1,60 +1,64 @@
-My Portfolio Website
-This repository contains the source code for my personal portfolio website. It showcases my projects, achievements, and gallery of event and hackathon photos. The website is hosted on AWS S3 with CloudFront for global delivery and HTTPS support. The deployment process is automated using Terraform and GitHub Actions.
+# My Portfolio Website
 
-Features
-Static Website Hosting: Fully hosted on AWS S3.
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Global Delivery: Fast content delivery using CloudFront CDN.
+This is the source code for my personal **portfolio website**, showcasing my projects, achievements, and gallery of event/hackathon photos. The website is hosted on **AWS S3** with **CloudFront** for global delivery and HTTPS. Deployment is automated via **Terraform** and **GitHub Actions**.
 
-HTTPS Enabled: Secure browsing with HTTPS.
+---
 
-Automated Deployment: Updates are automatically deployed to S3 via GitHub Actions.
+## 🌟 Features
 
-Gallery Section: Showcases event and hackathon photos.
+- **Static Website Hosting:** Fully hosted on AWS S3  
+- **Global Delivery:** Fast loading with CloudFront CDN  
+- **HTTPS Enabled:** Secure browsing  
+- **Automated Deployment:** GitHub Actions syncs changes to S3 automatically  
+- **Gallery Section:** Event and hackathon photos  
+- **Responsive Design:** Works on both desktop and mobile  
 
-Responsive Design: Works on desktop and mobile devices.
+---
 
-Project Structure
-bash
-Copy code
-D:\My_Portfolio_Website
+## 🗂 Project Structure
+My_Portfolio_Website/
 │
-├─ site/                  # All website files (HTML, CSS, images)
-│   ├─ index.html
-│   ├─ error.html
-│   ├─ Gallery1.jpg
-│   └─ ...
-├─ terraform/             # Terraform configuration for S3 & CloudFront
-│   ├─ main.tf
-│   ├─ outputs.tf
-│   └─ provider.tf
-└─ .github/               # GitHub Actions workflow
-    └─ workflows/deploy.yml
-Deployment
-Terraform provisions the S3 bucket and CloudFront distribution.
+├─ site/ # Website files (HTML, CSS, images)
+│ ├─ index.html
+│ ├─ error.html
+│ ├─ Gallery1.jpg
+│ └─ ...
+├─ terraform/ # Terraform configs for S3 & CloudFront
+│ ├─ main.tf
+│ ├─ outputs.tf
+│ └─ provider.tf
+└─ .github/ # GitHub Actions workflow
+└─ workflows/deploy.yml
 
-GitHub Actions automatically deploys the site/ folder to S3 and invalidates the CloudFront cache when changes are pushed to the main branch.
 
-How to Update
-Make changes to the website in the site/ folder.
+---
 
-Commit your changes:
+## 🚀 Deployment
 
-bash
-Copy code
+- **Terraform:** Provisions S3 bucket & CloudFront distribution  
+- **GitHub Actions:** Automatically deploys `site/` folder to S3 and invalidates CloudFront cache on push to `main`  
+
+---
+
+## ✏️ How to Update
+
+1. Make changes in the `site/` folder  
+2. Stage and commit changes:
+
+```bash
 git add site/*
 git commit -m "Update portfolio"
 git push
-The changes will be automatically deployed to S3 via GitHub Actions.
 
-Technologies Used
+GitHub Actions will automatically deploy updates to S3
+
+💻 Technologies Used
 HTML, CSS, JavaScript
-
 AWS S3 & CloudFront
-
 Terraform
-
 GitHub Actions
 
-Author
+👤 Author
 Arush Patel – GitHub
